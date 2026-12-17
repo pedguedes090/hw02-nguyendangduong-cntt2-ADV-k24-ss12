@@ -1,6 +1,7 @@
-// Đọc tham số tìm kiếm và lọc của GET /tasks.
+// Đọc tham số tìm kiếm và lọc của GET /tasks, rồi lọc danh sách việc theo các tham số đó.
 const { parseId, parseFlag } = require('./input');
 const { isValidDate } = require('./date');
+const { foldText } = require('./text');
 
 const ALLOWED = ['q', 'done', 'assignee_id', 'due_from', 'due_to'];
 
@@ -27,4 +28,16 @@ function parseTaskFilter(query) {
   return { filter };
 }
 
-module.exports = { parseTaskFilter };
+// Giữ các việc thỏa mọi điều kiện đang bật, đúng thứ tự trong danh sách gốc.
+// Lọc theo hạn thì bỏ việc chưa đặt hạn; hạn tính cả hai đầu.
+function filterTasks(tasks, filter) {
+  const q = foldText(filter.q);
+  return tasks.filter(t =>
+    (q === '' || foldText(t.title).includes(q)) &&
+    (filter.done === null || t.done === filter.done) &&
+    (filter.assigneeId === null || t.assignee_id === filter.assigneeId) &&
+    (filter.dueFrom === null || (t.due_date !== null && t.due_date >= filter.dueFrom)) &&
+    (filter.dueTo === null || (t.due_date !== null && t.due_date <= filter.dueTo)));
+}
+
+module.exports = { parseTaskFilter, filterTasks };
