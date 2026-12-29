@@ -4,8 +4,8 @@ Mức AI: AI-0 khi viết test cốt lõi, chạy cho đỏ, đọc diff và com
 
 Repo này dựng sẵn cho Bài 8 bằng `starter/setup-after-task3.js`: ba vòng Test 1 đến Task 3 là bản mẫu của người soạn (mã ở commit Task do người soạn viết thay agent). Bài 8 chỉ điền mục 4.
 
-- Họ tên: ...
-- Lớp: ...
+- Họ tên: Nguyễn Đăng Dương
+- Lớp: CNTT2
 - Antigravity IDE (bản, nếu xem được ở mục giới thiệu của IDE; không thấy thì ghi "không thấy"): không dùng ở ba vòng dựng sẵn
 - Mô hình agent đang chọn trong ô nhập của agent: không dùng ở ba vòng dựng sẵn
 
@@ -54,4 +54,8 @@ Repo này dựng sẵn cho Bài 8 bằng `starter/setup-after-task3.js`: ba vòn
 
 | Tên test biên | Tiêu chí hoặc câu của spec | Bản sai cố ý bắt được (chép từ `node ../check.mjs advanced todo-api`) |
 |---|---|---|
-| ... | ... | ... |
+| `tiêu chí 15: due_to là ngày không có thật (2026-02-30) cũng phải là lỗi, không chỉ due_from` | 15 (ngày không có thật là lỗi) + mục "Cách tìm và lọc đã chốt": `due_from` sau `due_to` là lỗi | ngày chỉ kiểm dạng YYYY-MM-DD, nhận cả ngày không có thật; chỉ kiểm ngày của due_from, bỏ qua due_to |
+| `tiêu chí 11: khoảng hạn đúng một ngày (due_from bằng due_to) là hợp lệ, trả đúng việc #3` | 11 (khoảng hạn tính cả hai đầu) + mục đã chốt: chỉ `due_from` sau `due_to` mới là lỗi | khoảng hạn một ngày (due_from bằng due_to) bị coi là ngược; due_from không tính ngày đầu; due_to không tính ngày cuối |
+| `tiêu chí 14: assignee_id=0 là lỗi, không được nhận rồi lọc ra mảng rỗng` | 14 (số thành viên sai dạng là lỗi 400) | assignee_id nhận số 0 |
+| `tiêu chí 13: người phụ trách không có trong nhóm (assignee_id=5) không phải lỗi, trả mảng rỗng` | 13 (`assignee_id` không có trong nhóm trả `[]`, không báo lỗi) | assignee_id không có trong nhóm báo lỗi thay vì trả mảng rỗng; nhiều bộ lọc chỉ cần thỏa một |
+| `tiêu chí 6: ô tìm chỉ có dấu cách là không tìm, trả đủ sáu việc` | 6 (ô tìm rỗng là không tìm) + mục đã chốt: bỏ khoảng trắng thừa trước khi so | không bỏ khoảng trắng nào (ô tìm chỉ có dấu cách không còn là rỗng) |
